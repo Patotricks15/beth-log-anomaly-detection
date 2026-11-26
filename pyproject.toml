@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beth_anomaly"
+version = "0.1.0"
+description = "Unsupervised anomaly detection on BETH Linux honeypot events with Isolation Forest and FastAPI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas==2.2.3",
+    "numpy==2.2.6",
+    "scikit-learn==1.6.1",
+    "matplotlib==3.10.3",
+    "seaborn==0.13.2",
+    "fastapi==0.115.12",
+    "uvicorn==0.34.2",
+    "joblib==1.5.1",
+    "pydantic==2.11.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "httpx==0.28.1",
+    "jupytext==1.17.1",
+    "nbconvert==7.16.6",
+    "ipykernel==6.29.5",
+    "nbformat==5.10.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
